@@ -74,8 +74,8 @@ REST API интернет-магазина на Django REST Framework: реги�
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/<username>/shop-api.git
-cd shop-api
+git clone https://github.com/RealHelloWorld1/django-shop-api.git
+cd django-shop-api
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
