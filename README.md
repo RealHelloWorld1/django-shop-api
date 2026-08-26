@@ -24,6 +24,7 @@ REST API интернет-магазина на Django REST Framework: реги�
 - ReDoc: https://django-shop-api-pmxr.onrender.com/api/redoc/
 - Схема OpenAPI: https://django-shop-api-pmxr.onrender.com/api/schema/
 - Админка: https://django-shop-api-pmxr.onrender.com/admin/
+- Презентация к защите: [docs/Shop_API_presentation.pptx](docs/Shop_API_presentation.pptx)
 
 > Сервис развёрнут на бесплатном тарифе Render и засыпает без запросов —
 > первый запрос после простоя открывается до минуты.
