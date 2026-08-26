@@ -216,23 +216,35 @@ python manage.py test
 
 ## Деплой на Render
 
-Вариант с файлом `render.yaml` (Blueprint) — Render сам создаст веб-сервис и базу.
-Вручную настраивается так:
+Есть файл `render.yaml` — Render может создать веб-сервис и базу одной кнопкой
+(Blueprint). Вручную порядок такой:
 
-1. **New → PostgreSQL**, план Free. Скопировать `Internal Database URL`.
-2. **New → Web Service**, подключить этот репозиторий.
+1. **New → Postgres**, план **Free**. Запомнить регион. После создания скопировать
+   **Internal Database URL**.
+2. **New → Web Service**, подключить этот репозиторий, регион — **тот же, что у базы**.
 3. Build Command: `./build.sh`
 4. Start Command: `gunicorn config.wsgi:application`
 5. Environment Variables:
-   - `DATABASE_URL` — строка подключения из шага 1
-   - `SECRET_KEY` — длинная случайная строка
-   - `DEBUG` — `False`
-   - `PYTHON_VERSION` — `3.12.7`
-6. После первого деплоя создать администратора через Render Shell:
-   `python manage.py createsuperuser` (или `python manage.py seed_demo`).
 
-`build.sh` сам ставит зависимости, собирает статику и накатывает миграции.
-`ALLOWED_HOSTS` на Render заполняется автоматически из `RENDER_EXTERNAL_HOSTNAME`.
+   | Переменная | Значение |
+   | --- | --- |
+   | `DATABASE_URL` | Internal Database URL из шага 1 |
+   | `SECRET_KEY` | длинная случайная строка |
+   | `DEBUG` | `False` |
+   | `SEED_DEMO` | `true` — заполнить базу демо-данными при сборке |
+   | `ADMIN_PASSWORD` | пароль администратора `admin` |
+
+`build.sh` сам ставит зависимости, собирает статику, накатывает миграции и —
+если задан `SEED_DEMO=true` — создаёт демо-каталог и администратора. Это нужно
+потому, что на бесплатном тарифе Render нет доступа к Shell. На платном тарифе
+переменную можно не задавать, а выполнить `python manage.py createsuperuser`
+в Shell.
+
+Версия Python берётся из файла `.python-version`. `ALLOWED_HOSTS` на Render
+заполняется автоматически из `RENDER_EXTERNAL_HOSTNAME`.
+
+> Бесплатная база на Render живёт ограниченное время, а бесплатный веб-сервис
+> засыпает без запросов — первый запрос после простоя открывается около минуты.
 
 ## Структура проекта
 
