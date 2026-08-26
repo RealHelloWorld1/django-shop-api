@@ -6,6 +6,7 @@
     python manage.py seed_demo
 """
 
+import os
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
@@ -45,7 +46,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
             "--admin-password",
-            default="admin12345",
+            default=os.getenv("ADMIN_PASSWORD", "admin12345"),
             help="Пароль для демонстрационного администратора",
         )
 
