@@ -11,6 +11,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -96,14 +97,24 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # База данных.
-# По умолчанию — PostgreSQL через DATABASE_URL. Если переменная не задана,
-# поднимается локальный SQLite, чтобы проект можно было запустить сразу
-# после клонирования, без установки Postgres.
+# На проде адрес приходит в DATABASE_URL (на Render это Internal Database URL).
+# Локально, если переменная не задана, поднимается SQLite — чтобы проект можно
+# было запустить сразу после клонирования, без установки Postgres.
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+if not DATABASE_URL:
+    if DEBUG:
+        DATABASE_URL = f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+    else:
+        raise ImproperlyConfigured(
+            "Не задана переменная окружения DATABASE_URL. На Render её значение "
+            "берётся со страницы базы данных: раздел Connections, строка "
+            "Internal Database URL."
+        )
+
 DATABASES = {
-    "default": dj_database_url.config(
-        default=os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
-        conn_max_age=600,
-        conn_health_checks=True,
+    "default": dj_database_url.parse(
+        DATABASE_URL, conn_max_age=600, conn_health_checks=True
     )
 }
 
