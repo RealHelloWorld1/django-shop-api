@@ -19,12 +19,14 @@ REST API интернет-магазина на Django REST Framework: реги�
 
 ## Ссылки
 
-- Рабочий API: `https://<имя-сервиса>.onrender.com/`
-- Swagger: `https://<имя-сервиса>.onrender.com/api/docs/`
-- ReDoc: `https://<имя-сервиса>.onrender.com/api/redoc/`
-- Схема OpenAPI: `https://<имя-сервиса>.onrender.com/api/schema/`
+- **Рабочий API:** https://django-shop-api-pmxr.onrender.com/
+- **Swagger:** https://django-shop-api-pmxr.onrender.com/api/docs/
+- ReDoc: https://django-shop-api-pmxr.onrender.com/api/redoc/
+- Схема OpenAPI: https://django-shop-api-pmxr.onrender.com/api/schema/
+- Админка: https://django-shop-api-pmxr.onrender.com/admin/
 
-> Адрес подставляется после деплоя на Render — см. раздел «Деплой».
+> Сервис развёрнут на бесплатном тарифе Render и засыпает без запросов —
+> первый запрос после простоя открывается до минуты.
 
 ## Что умеет
 
